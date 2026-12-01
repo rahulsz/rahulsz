@@ -38,4 +38,8 @@ AWS Data Engineer with **4+ years of experience** designing and building batch a
 ---
 
 ### Featured Projects
-> *Curated end-to-end AWS + Databricks Data Engineering repositories (PySpark, Delta Lake, SQL models, `pytest` suites, and orchestration DAGs) are being published here.*
+- **[ecommerce-lakehouse-aws-databricks](https://github.com/rahulsz/ecommerce-lakehouse-aws-databricks)** [![Lakehouse CI](https://github.com/rahulsz/ecommerce-lakehouse-aws-databricks/actions/workflows/ci.yml/badge.svg)](https://github.com/rahulsz/ecommerce-lakehouse-aws-databricks/actions/workflows/ci.yml)  
+  End-to-end **Order-to-Cash & Payments Medallion Lakehouse** built with **PySpark, Delta Lake, AWS Glue / Step Functions, Apache Airflow (MWAA), Databricks Asset Bundles, and `pytest` CI**:
+  - Metadata-driven ingestion (`configs/pipeline_registry.yaml`) + idempotent Bronze (`replaceWhere` & `mergeSchema`)
+  - Window deduplication, rule-based **DQ Quarantine + circuit breaker**, idempotent **`MERGE INTO` CDC** (with soft deletes), and **SHA-256 hash-based SCD Type 2** (`-1` Unknown dimension fallback)
+  - Gold Star Schema (`fact_orders`, `fact_payments`, `dim_customer`, `dim_product`, `dim_date`), Spark SQL KPI views, and automated source-to-target reconciliation audit logging (`ops/reconciliation_log`)
